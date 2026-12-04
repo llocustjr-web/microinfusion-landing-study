@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veluna Micro-Infusion System — Structural Study</title>
+<style>
+  :root { --ink:#1c1a17; --soft:#6f6a61; --gold:#b98a2f; --cream:#faf6ef; --card:#fff; --line:#e6ded0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: Georgia, 'Times New Roman', serif; color:var(--ink); background:var(--cream); line-height:1.55; }
+  .banner { background:var(--ink); color:#f5eeda; text-align:center; padding:.55em 1em; font-family:Helvetica,Arial,sans-serif; letter-spacing:.04em; font-size:.95em; position:sticky; top:0; z-index:5; }
+  .banner b { color:#ffd97a; }
+  header.site { text-align:center; padding:1.2em 1em .4em; }
+  .logo { font-size:2em; letter-spacing:.35em; font-variant:small-caps; }
+  .gallery { display:flex; gap:.5em; overflow-x:auto; padding:.8em 1em; }
+  .ph { flex:0 0 150px; height:190px; border-radius:10px; background:linear-gradient(150deg,#eadfc6,#cdbb96); display:flex; align-items:flex-end; padding:.5em; color:#5c5342; font-family:Helvetica,Arial,sans-serif; font-size:.72em; }
+  .rating { text-align:center; font-family:Helvetica,Arial,sans-serif; }
+  .stars { color:var(--gold); letter-spacing:.15em; }
+  section { max-width:880px; margin:0 auto; padding:1.6em 1.1em; }
+  h1 { font-size:2.3em; line-height:1.15; text-align:center; margin:.2em 0; }
+  h2 { font-size:1.7em; text-align:center; line-height:1.25; }
+  .sub { text-align:center; color:var(--soft); font-size:1.1em; }
+  .benefits { display:grid; grid-template-columns:1fr 1fr; gap:.7em; max-width:640px; margin:1.2em auto; font-family:Helvetica,Arial,sans-serif; }
+  .benefits div { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.7em .9em; }
+  .cta { display:block; margin:1.2em auto; max-width:420px; text-align:center; background:var(--gold); color:#fff; font-family:Helvetica,Arial,sans-serif; font-weight:700; padding:.9em 1em; border-radius:999px; text-decoration:none; font-size:1.05em; }
+  .stock { text-align:center; font-family:Helvetica,Arial,sans-serif; color:#a33; font-weight:700; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1em; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1em 1.1em; }
+  .card h3 { margin:.2em 0 .4em; font-size:1.05em; font-family:Helvetica,Arial,sans-serif; }
+  .who { color:var(--soft); font-family:Helvetica,Arial,sans-serif; font-size:.9em; }
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:1em; text-align:center; font-family:Helvetica,Arial,sans-serif; }
+  .stats .n { font-size:2em; color:var(--gold); font-weight:700; }
+  .steps { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1em; }
+  .timeline { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1em; }
+  .timeline ul, .ticks { list-style:none; padding:0; font-family:Helvetica,Arial,sans-serif; font-size:.95em; }
+  .timeline li::before, .ticks li::before { content:"✓ "; color:var(--gold); font-weight:700; }
+  .prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:1em; align-items:stretch; }
+  .price { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:1.1em; text-align:center; font-family:Helvetica,Arial,sans-serif; }
+  .price.pop { border:2px solid var(--gold); position:relative; }
+  .price .tag { position:absolute; top:-.8em; left:50%; transform:translateX(-50%); background:var(--gold); color:#fff; padding:.15em .8em; border-radius:999px; font-size:.75em; font-weight:700; }
+  .was { text-decoration:line-through; color:var(--soft); }
+  .now { font-size:1.6em; font-weight:700; }
+  .save { color:#2e7d32; font-weight:700; }
+  .badges { display:flex; gap:1em; justify-content:center; flex-wrap:wrap; font-family:Helvetica,Arial,sans-serif; text-align:center; }
+  .badges div { border:1px solid var(--line); background:var(--card); border-radius:10px; padding:.8em 1.2em; }
+  .dos { display:grid; grid-template-columns:1fr 1fr; gap:1em; font-family:Helvetica,Arial,sans-serif; font-size:.95em; }
+  details { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:.8em 1em; margin:.5em 0; font-family:Helvetica,Arial,sans-serif; }
+  summary { cursor:pointer; font-weight:700; }
+  .count { font-variant-numeric:tabular-nums; font-weight:700; }
+  footer { border-top:1px solid var(--line); text-align:center; color:var(--soft); font-family:Helvetica,Arial,sans-serif; font-size:.85em; padding:2em 1em 3em; }
+  .note { background:#fff8e6; border:1px dashed var(--gold); border-radius:8px; padding:.8em 1em; font-family:Helvetica,Arial,sans-serif; font-size:.9em; max-width:880px; margin:1em auto; }
+</style>
+</head>
+<body>
+
+<div class="banner">SEASONAL SALE: <b>Up To 60% Off</b> &amp; FREE Shipping</div>
+
+<header class="site">
+  <div class="logo">Veluna</div>
+  <div class="gallery">
+    <div class="ph">hero image</div><div class="ph">product</div><div class="ph">in use</div>
+    <div class="ph">serum vial</div><div class="ph">results</div><div class="ph">kit</div>
+  </div>
+  <div class="rating"><span class="stars">★★★★★</span> <b>4.8/5</b> Based on <b>15,000+ Users</b></div>
+</header>
+
+<section>
+  <h1>Erase Years of Aging<br>at Home in Just 5 Minutes</h1>
+  <p class="sub">Without painful injections, expensive clinic visits, or lengthy recovery time</p>
+  <div class="benefits">
+    <div>Luxury <b>micro-infusion system</b> now at your fingertips</div>
+    <div>Increases <b>serum absorption</b> dramatically</div>
+    <div><b>Visible results</b> from your very first treatment</div>
+    <div>Naturally boost <b>collagen production</b></div>
+  </div>
+  <p class="sub"><b>Try it risk-free for 30 days.</b> Not in love? Get a full refund — no questions asked.</p>
+  <a class="cta" href="#packages">Get Yours Now</a>
+</section>
+
+<section>
+  <h2>How It Works, In Brief</h2>
+  <div class="card">
+    <p>The system uses a roller with ultra-fine needles to create tiny channels on the skin's
+    surface, helping serums penetrate deeper than topical application alone. Start with one
+    treatment every two weeks, then increase to once a week. The needles are short enough to
+    avoid pain — most users describe a mild tingling. Each kit comes with the roller device,
+    pre-sterilized serum vials, and an instruction guide. Orders ship within 1–2 business
+    days, tracked, worldwide.</p>
+  </div>
+</section>
+
+<section>
+  <h2>What Users Say</h2>
+  <div class="cards">
+    <div class="card"><span class="stars">★★★★★</span><h3>Visible Results Quickly</h3>
+      <p>"Sample placeholder quote: after a month my skin looks smoother and my jawline firmer."</p><p class="who">Sample Reviewer | 67</p></div>
+    <div class="card"><span class="stars">★★★★★</span><h3>Looking Amazing!</h3>
+      <p>"Sample placeholder quote: creams did nothing for me; this fits my routine and my forehead lines look softer."</p><p class="who">Sample Reviewer | 42</p></div>
+    <div class="card"><span class="stars">★★★★★</span><h3>A Miracle in a Bottle</h3>
+      <p>"Sample placeholder quote: once a week, no pain, and my skin tone looks more even."</p><p class="who">Sample Reviewer | 34</p></div>
+  </div>
+  <p class="sub">(On the original page this review row repeats as a carousel, and returns again in full further down.)</p>
+</section>
+
+<section>
+  <h2>Professional Technology, Now in Your Hands</h2>
+  <p class="sub">Clinic treatments once cost hundreds per session. This system brings the same idea home at a fraction of the price.</p>
+  <div class="stats">
+    <div><div class="n">89%</div>agreed it decreased fine lines and wrinkles</div>
+    <div><div class="n">93%</div>reported firmer, plumper, glowier skin</div>
+    <div><div class="n">94%</div>agreed the treatment is completely painless</div>
+    <div><div class="n">96%</div>reported more youthful-looking skin</div>
+  </div>
+</section>
+
+<section>
+  <h2>The Powerful Dual-Action System</h2>
+  <div class="steps">
+    <div class="card"><h3>Step 1: Precision Micro-Channels</h3>
+      <p>Ultra-fine gold-plated needles, thinner than a human hair, create invisible micro-channels that stimulate the skin's natural renewal process.</p></div>
+    <div class="card"><h3>Step 2: Advanced Serum Delivery</h3>
+      <p>The channels let specialized serums reach the layers where they work best, instead of sitting on top of the skin.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Achieve Your Skincare Goals</h2>
+  <div class="timeline">
+    <div class="card"><h3>Smooth, Youthful Skin</h3><p class="who">FIRST 24 HOURS</p>
+      <ul><li>Instantly refreshed, glowing complexion</li><li>Noticeably smoother texture</li><li>Plumper, more hydrated appearance</li><li>Perfect "event-ready" radiance</li></ul></div>
+    <div class="card"><h3>Goodbye Deep Wrinkles</h3><p class="who">1–2 WEEKS OF USE</p>
+      <ul><li>Reduced fine lines around eyes and mouth</li><li>More even tone, diminished redness</li><li>Firmer, tighter-feeling skin</li><li>Moisture retention that lasts all day</li></ul></div>
+    <div class="card"><h3>Years of Aging, Gone</h3><p class="who">2–8 WEEKS OF USE</p>
+      <ul><li>Reduced appearance of wrinkles</li><li>Improved skin elasticity</li><li>Faded hyperpigmentation and age spots</li><li>Refined pores, smoother complexion</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>The Advantage</h2>
+  <ul class="ticks">
+    <li>Smooth-gliding roller for even coverage across facial contours</li>
+    <li>Full treatment in about five minutes</li>
+    <li>Weighted design applies ideal pressure automatically</li>
+    <li>Ultra-fine 0.5mm hypoallergenic gold needles</li>
+    <li>Detachable roller; works with different serums</li>
+  </ul>
+  <h2>Advanced Serum Technology</h2>
+  <div class="cards">
+    <div class="card"><h3>Perfect Dosage</h3><p>Each vial holds exactly one full treatment.</p></div>
+    <div class="card"><h3>Maximum Absorption</h3><p>Formulated specifically for micro-infusion delivery.</p></div>
+    <div class="card"><h3>Zero Waste</h3><p>Every drop is delivered to the skin, not the sink.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Science-Backed Ingredients</h2>
+  <div class="cards">
+    <div class="card"><h3>Niacinamide</h3><p>Brightens, smooths, refines pores, strengthens the barrier.</p></div>
+    <div class="card"><h3>Sodium Hyaluronate</h3><p>A penetrating form of hyaluronic acid; deep hydration and plumping.</p></div>
+    <div class="card"><h3>Acetyl Tetrapeptide-9 &amp; 11</h3><p>Peptide duo supporting collagen, firmness, and smoothness.</p></div>
+    <div class="card"><h3>Beta-Glucan</h3><p>Soothes, repairs, hydrates; calms irritation and redness.</p></div>
+    <div class="card"><h3>Rose Damask</h3><p>Hydrates and protects with natural antioxidants.</p></div>
+    <div class="card"><h3>Myrothamnus Extract</h3><p>The "resurrection plant" — restores dry, stressed skin.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Beauty on Your Schedule — Just 5 Minutes</h2>
+  <div class="steps">
+    <div class="card"><h3>1. Prepare</h3><p>Cleanse and pat dry. Open a serum vial, twist on the infusion head, shake gently.</p></div>
+    <div class="card"><h3>2. Infuse</h3><p>Press and roll at a slight angle with light pressure, overlapping each section 2–3 times.</p></div>
+    <div class="card"><h3>3. Glow</h3><p>Massage in leftover serum and let it absorb overnight; skip other products for 24 hours.</p></div>
+  </div>
+  <p class="stock">In Stock — Ready to Ship</p>
+</section>
+
+<section id="packages">
+  <h2>Choose Your Transformation Package</h2>
+  <p class="sub">All orders are one-time purchases. No subscriptions, no hidden charges.</p>
+  <div class="prices">
+    <div class="price"><h3>Starter</h3><p>1× Treatment<br>1× Serum</p><p class="was">$189</p><p class="now">$59</p><p class="save">Save $130</p><p>30-Day Money-Back Guarantee</p></div>
+    <div class="price"><h3>Essential</h3><p>3× Treatment<br>3× Serum</p><p class="was">$299</p><p class="now">$99</p><p class="save">Save $200</p><p>30-Day Money-Back Guarantee</p></div>
+    <div class="price pop"><span class="tag">MOST POPULAR</span><h3>Best Value</h3><p>6× Treatment<br>6× Serum</p><p class="was">$419</p><p class="now">$129</p><p class="save">Save $290</p><p>30-Day Money-Back Guarantee</p></div>
+    <div class="price"><h3>Complete</h3><p>9× Treatment<br>9× Serum</p><p class="was">$579</p><p class="now">$159</p><p class="save">Save $420</p><p>30-Day Money-Back Guarantee</p></div>
+  </div>
+  <div class="card" style="margin-top:1.2em; text-align:center;">
+    <h3>Try It Now With Zero Risk — 30-Day Money-Back Guarantee</h3>
+    <p>If you're not completely satisfied within 30 days, you receive a full refund. You only pay if you're convinced it works.</p>
+  </div>
+  <div class="badges" style="margin-top:1.2em;">
+    <div><b>30-Day</b><br>Money-Back Guarantee</div>
+    <div><b>50,000+</b><br>Happy Customers</div>
+    <div><b>Dermatologist</b><br>Approved</div>
+  </div>
+</section>
+
+<section>
+  <h2>For the Best Results…</h2>
+  <div class="dos">
+    <div class="card"><h3>DO's</h3><ul class="ticks">
+      <li>Cleanse thoroughly before each treatment</li>
+      <li>Use gentle pressure — the roller does the work</li>
+      <li>Use once every 2 weeks to let skin recover</li>
+      <li>Apply sunscreen daily</li>
+      <li>Replace the roller head after 6–8 uses</li></ul></div>
+    <div class="card"><h3>DON'Ts</h3><ul class="ticks">
+      <li>Don't share your device with others</li>
+      <li>Don't use on active breakouts or sunburn</li>
+      <li>Don't apply retinol or acids 24h before/after</li>
+      <li>Don't overuse — more isn't better</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>Answers to Your Questions</h2>
+  <details><summary>How soon will I see results?</summary><p>Radiance and texture often improve after the first treatment; firmer skin and softer lines typically appear after 2–3 weeks of regular use.</p></details>
+  <details><summary>How often should I use it?</summary><p>Start with one treatment every two weeks for the first month, then increase to once a week. Most customers use 2–4 treatments per month.</p></details>
+  <details><summary>Does it hurt?</summary><p>It is designed to be virtually painless; the 0.5mm needles are shorter than professional ones. Most users describe a slight tingling.</p></details>
+  <details><summary>When is the best time to use it?</summary><p>Evening is ideal — serum absorbs overnight and treated skin avoids sunlight. Mornings work too, with sunscreen afterward.</p></details>
+  <details><summary>Can I reuse the roller?</summary><p>The system is designed for single use per head, for hygiene and safety.</p></details>
+  <details><summary>Where can it be used?</summary><p>Face, neck, lips, and around the eyes — excluding eyelids and directly under the eyes.</p></details>
+  <details><summary>What about shipping and returns?</summary><p>Fast tracked shipping worldwide, dispatched in 1–2 business days; full refunds within 30 days via support.</p></details>
+</section>
+
+<section style="text-align:center;">
+  <p>Sale Ends In: <span class="count" id="count">-- Hr : -- Min : -- Sec</span></p>
+  <h2>Get Yours Today!</h2>
+  <p class="sub">Or risk paying full price tomorrow</p>
+  <p class="stock">Stock: Low — order soon</p>
+  <a class="cta" href="#packages">Try It Risk-Free</a>
+</section>
+
+<footer>
+  <p>Return Policy · Privacy Policy · Terms of Service</p>
+  <p>© 2026 Veluna (placeholder brand) — structural study page</p>
+</footer>
+
+<div class="note"><b>Study note:</b> this page recreates the <i>structure</i> of a
+Funnelish-built affiliate advertorial landing page for study purposes. All copy is
+original placeholder text; no text, images, reviews, or branding were copied from
+the original. See the repository README for the full section inventory.</div>
+
+<script>
+  function tick() {
+    var now = new Date(); var end = new Date(now); end.setHours(23, 59, 59, 999);
+    var s = Math.max(0, Math.floor((end - now) / 1000));
+    var h = String(Math.floor(s / 3600)).padStart(2, '0'),
+        m = String(Math.floor(s % 3600 / 60)).padStart(2, '0'),
+        ss = String(s % 60).padStart(2, '0');
+    document.getElementById('count').textContent = h + ' Hr : ' + m + ' Min : ' + ss + ' Sec';
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
